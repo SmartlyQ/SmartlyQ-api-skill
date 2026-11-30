@@ -67,6 +67,13 @@ All errors follow a consistent JSON structure:
 | `COMMUNITY_LIMIT_REACHED` | In `results`, not retried automatically: a community limit was reached (posts per channel or group a day, the 15-minute gap, notify-all posts a day). `error.detail` says which and when it frees. Schedule the post later; `GET /social/accounts/{account_id}/community/limits` has the numbers. |
 | `COMMUNITY_DUPLICATE_POST` | In `results`, not retried automatically: the same title and text went to that community channel in the last 7 days. Change the title or text. |
 | `COMMUNITY_TEMPORARY_ERROR` | In `results`, `retryable: true`: the community could not take the post right now (the author's seat, a file or the save). Retry in a few minutes. |
+| `FUNNEL_NOT_FOUND` / `WEBSITE_NOT_FOUND` | HTTP `404`: no funnel or website with that hash in this workspace. `GET /funnels` or `GET /websites` lists them. |
+| `STEP_NOT_FOUND` / `PAGE_NOT_FOUND` / `VERSION_NOT_FOUND` / `TEMPLATE_NOT_FOUND` | HTTP `404`: the step, page, version or template id is not part of this funnel, website or workspace. |
+| `PAGE_CONVERT_FAILED` | HTTP `422`: the HTML could not be turned into builder elements. `details.reason` is `html_too_large` (over 2 MB), `html_not_markup` (plain text), `html_no_content` (nothing visible in the body) or a bad `url`. |
+| `PAGE_FETCH_FAILED` | HTTP `422`: the page at `url` could not be read. Check it opens in a browser without signing in, or send the page as `html`. |
+| `BUILDER_LIMIT_REACHED` | HTTP `429`: the plan's monthly number of funnels or websites is used up. `details` has `feature`, `limit` and `usage`. |
+| `BUILDER_API_RATE_LIMITED` | HTTP `429`, `retryable: true`: the workspace reached 60 page changes an hour, or 20 page copies from a `url` a day, through the API. Wait, or make the change in the builder. |
+| `PREVIEW_NOT_REVIEWED` | HTTP `403` from a funnel's preview page (not the API): a form sign-up or checkout on a funnel changed through the API that nobody has opened in the app yet. Open it in the builder, then try the preview again. |
 | `PLATFORM_ERROR` | HTTP `422`. The connected platform refused the request, for example an expired token or a value it does not accept. `error.message` includes the platform's own reason. Fix the request or reconnect the account; retrying the same request will fail the same way. |
 | `PLATFORM_UPSTREAM_ERROR` | HTTP `422` from the WhatsApp endpoints: WhatsApp refused the request, with its reason in `error.message`. HTTP `503` only when WhatsApp could not be reached. |
 | `PROVIDER_ERROR` | HTTP `422`. An AI or media provider could not produce a result. When `retryable` is `true`, the same request can succeed on a second try. |

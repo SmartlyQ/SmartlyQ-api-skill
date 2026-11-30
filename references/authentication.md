@@ -60,6 +60,8 @@ Each key can be limited to specific scopes. Available scopes:
 | `logs:read` | Your API request and webhook delivery history (`GET /logs`) |
 | `jobs:read` | Async job status |
 | `ads:read` / `ads:write` | Ad campaigns, ad sets, ads, audiences, pixels, lead forms, creatives, account diagnostics |
+| `funnels:read` / `funnels:write` | Funnels and their steps, built from HTML; versions, templates, forms to place, preview links, stats. No publishing - see [Funnels and websites](https://docs.smartlyq.com/guides/funnels-and-websites.md) |
+| `websites:read` / `websites:write` | Websites and their pages, built from HTML; templates, forms to place, preview links. No publishing |
 
 ## Error responses
 

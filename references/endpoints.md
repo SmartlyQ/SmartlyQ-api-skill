@@ -4,7 +4,7 @@ Generated from the published OpenAPI spec at https://docs.smartlyq.com/openapi.j
 
 Base URL: `https://api.smartlyq.com/v1`
 
-319 paths, 416 operations, 35 resource groups.
+342 paths, 451 operations, 37 resource groups.
 
 Use this to find the right endpoint quickly. For request and response
 shapes, fetch the spec or the reference page for that operation - do not
@@ -271,6 +271,30 @@ guess a body from the summary.
 | `GET` | `/analytics/youtube/demographics` | YouTube viewer demographics |
 | `GET` | `/analytics/youtube/video-retention` | YouTube audience retention |
 
+## funnels (19)
+
+| Method | Path | Operation |
+| --- | --- | --- |
+| `GET` | `/funnels` | List funnels |
+| `POST` | `/funnels` | Create a funnel |
+| `POST` | `/funnels/copy-from-urls` | Copy a funnel from page addresses |
+| `GET` | `/funnels/forms` | List forms to place on steps |
+| `GET` | `/funnels/templates` | List funnel templates |
+| `GET` | `/funnels/{hash}` | Get a funnel |
+| `PATCH` | `/funnels/{hash}` | Update a funnel |
+| `DELETE` | `/funnels/{hash}` | Delete a funnel |
+| `GET` | `/funnels/{hash}/preview-link` | Get the funnel's preview links |
+| `GET` | `/funnels/{hash}/stats` | Get funnel stats |
+| `GET` | `/funnels/{hash}/steps` | List a funnel's steps |
+| `POST` | `/funnels/{hash}/steps` | Add a step |
+| `POST` | `/funnels/{hash}/steps/reorder` | Reorder steps |
+| `GET` | `/funnels/{hash}/steps/{step_id}` | Get a step |
+| `PATCH` | `/funnels/{hash}/steps/{step_id}` | Update a step |
+| `DELETE` | `/funnels/{hash}/steps/{step_id}` | Delete a step |
+| `PUT` | `/funnels/{hash}/steps/{step_id}/content` | Set a step's page |
+| `GET` | `/funnels/{hash}/steps/{step_id}/versions` | List a step's versions |
+| `POST` | `/funnels/{hash}/steps/{step_id}/versions/{version_id}/restore` | Restore a step version |
+
 ## contacts (17)
 
 | Method | Path | Operation |
@@ -314,6 +338,27 @@ guess a body from the summary.
 | `POST` | `/seo/serp` | Live SERP lookup |
 | `POST` | `/seo/site-audit` | Deep site audit |
 | `POST` | `/seo/spam-score` | Backlink spam score |
+
+## websites (16)
+
+| Method | Path | Operation |
+| --- | --- | --- |
+| `GET` | `/websites` | List websites |
+| `POST` | `/websites` | Create a website |
+| `GET` | `/websites/forms` | List forms to place on pages |
+| `GET` | `/websites/templates` | List website templates |
+| `GET` | `/websites/{hash}` | Get a website |
+| `PATCH` | `/websites/{hash}` | Update a website |
+| `DELETE` | `/websites/{hash}` | Delete a website |
+| `GET` | `/websites/{hash}/pages` | List a website's pages |
+| `POST` | `/websites/{hash}/pages` | Add a page |
+| `POST` | `/websites/{hash}/pages/reorder` | Reorder pages |
+| `GET` | `/websites/{hash}/pages/{page_id}` | Get a page |
+| `PATCH` | `/websites/{hash}/pages/{page_id}` | Update a page |
+| `DELETE` | `/websites/{hash}/pages/{page_id}` | Delete a page |
+| `PUT` | `/websites/{hash}/pages/{page_id}/content` | Set a page's page |
+| `POST` | `/websites/{hash}/pages/{page_id}/home` | Make a page the home page |
+| `GET` | `/websites/{hash}/preview-link` | Get the website's preview links |
 
 ## automations (11)
 
