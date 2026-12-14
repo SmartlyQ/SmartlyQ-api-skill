@@ -4,7 +4,7 @@ Generated from the published OpenAPI spec at https://docs.smartlyq.com/openapi.j
 
 Base URL: `https://api.smartlyq.com/v1`
 
-342 paths, 451 operations, 37 resource groups.
+345 paths, 457 operations, 37 resource groups.
 
 Use this to find the right endpoint quickly. For request and response
 shapes, fetch the spec or the reference page for that operation - do not
@@ -134,7 +134,7 @@ guess a body from the summary.
 | `POST` | `/social/validate/media` | Validate media URL |
 | `POST` | `/social/validate/post` | Validate post content |
 
-## ads (41)
+## ads (47)
 
 | Method | Path | Operation |
 | --- | --- | --- |
@@ -143,6 +143,8 @@ guess a body from the summary.
 | `GET` | `/ads/ad-sets` | List ad sets |
 | `GET` | `/ads/ad-sets/{id}` | Get an ad set |
 | `DELETE` | `/ads/ad-sets/{id}` | Delete an ad set |
+| `PATCH` | `/ads/ad-sets/{id}` | Update an ad set |
+| `POST` | `/ads/ad-sets/{id}/ads` | Add ads to an ad set |
 | `POST` | `/ads/ad-sets/{id}/archive` | Archive an ad set |
 | `POST` | `/ads/ad-sets/{id}/duplicate` | Duplicate an ad set |
 | `POST` | `/ads/ad-sets/{id}/pause` | Pause an ad set |
@@ -150,6 +152,7 @@ guess a body from the summary.
 | `GET` | `/ads/ads` | List ads |
 | `GET` | `/ads/ads/{id}` | Get an ad |
 | `DELETE` | `/ads/ads/{id}` | Delete an ad |
+| `PATCH` | `/ads/ads/{id}` | Change an ad |
 | `POST` | `/ads/ads/{id}/archive` | Archive an ad |
 | `POST` | `/ads/ads/{id}/duplicate` | Duplicate an ad |
 | `POST` | `/ads/ads/{id}/pause` | Pause an ad |
@@ -173,8 +176,11 @@ guess a body from the summary.
 | `PATCH` | `/ads/creatives/{id}` | Update a creative |
 | `DELETE` | `/ads/creatives/{id}` | Delete a creative |
 | `POST` | `/ads/estimate` | Audience-size estimate |
+| `GET` | `/ads/launches/{id}` | Get an ad launch |
 | `GET` | `/ads/lead-forms` | List lead forms |
 | `POST` | `/ads/lead-forms` | Create a lead form |
+| `GET` | `/ads/media` | List the Meta media library |
+| `POST` | `/ads/media` | Save to the Meta media library |
 | `GET` | `/ads/pages/{page_id}/posts` | List a Page's organic posts |
 | `GET` | `/ads/pixels` | List pixels / conversion destinations |
 | `POST` | `/ads/sync` | Trigger an account sync |
