@@ -65,6 +65,17 @@ On top of the daily cap, **every account is limited to 25 posts per hour** acros
 
 When an account is capped, publishing to it is refused before the platform is called, and the response tells you which limit was reached and when to retry. If you publish to several accounts at once, the accounts still under their caps go through; only the capped ones are held back.
 
+## Ad changes
+
+Ad changes made through the API or MCP are paced per ad account, so a script or an assistant cannot get the account paused by the ad platform:
+
+* **One at a time.** While one call is changing an ad account, the next call that changes it is answered with `Retry-After: 15`.
+* **At most 30 changes in any 5 minutes** per ad account. A call counts once, however much it changes: creating a campaign with its ad set and ad is one change, and so is adding several ads to an ad set. Reads are not counted here.
+* **Ads that are created in the background** (`POST /ads/ad-sets/{id}/ads`, a content change with `PATCH /ads/ads/{id}`) count when the call is made. They are then created at a steady pace within Meta's limit, while the next call may already start: read `GET /ads/launches/{id}` until it is finished before changing the same ads again.
+* **The ad platform's own limit.** When Meta asks us to slow down for an ad account, calls for that account are answered with how long it asked us to wait. Reads count toward Meta's limit as well as changes.
+
+All three answer `429` with code `AD_ACCOUNT_RATE_LIMITED`, a `Retry-After` header and `error.details.retry_after` in seconds. `error.details.reason` says which it was: `busy`, `api_change_cap` or `platform_limit`. Wait that many seconds, then try once more. Changes made by people in the app are not paced this way.
+
 ## Response headers
 
 Every rate-limited response includes these headers. Polling `GET /jobs/{job_id}` is not rate limited and does not carry them.
@@ -89,14 +100,15 @@ Both request limits return **429 Too Many Requests** with a `Retry-After` header
 }
 ```
 
-### Two different 429s
+### Which 429 it is
 
-A `429` can mean one of two things, and they are handled differently:
+A `429` can mean one of these, and they are handled differently:
 
 | Code | Meaning | What to do |
 | - | - | - |
 | `RATE_LIMIT_EXCEEDED` | You exceeded your own request limit, above. | Back off for `Retry-After` seconds. |
 | `PLATFORM_RATE_LIMITED` | A connected platform is temporarily limiting publishing for that account. Nothing to do with your request allowance. | Retry that account after the platform's cooldown. Other accounts are unaffected. |
+| `AD_ACCOUNT_RATE_LIMITED` | A change to one ad account has to wait: another change is still running, the account had 30 changes in the last 5 minutes, or the ad platform asked us to slow down. See [Ad changes](#ad-changes). | Wait `error.details.retry_after` seconds, then try once more. Other ad accounts are unaffected. |
 
 ### Handling 429 errors
 
