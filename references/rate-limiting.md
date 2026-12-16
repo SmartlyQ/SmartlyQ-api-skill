@@ -47,19 +47,20 @@ Every other endpoint is governed by the per-minute window alone.
 
 ## Posting caps
 
-Each connected account has its own daily publishing cap. The caps are per account, so connecting more accounts raises your total throughput; they are not a shared pool.
+Each connected account has its own publishing cap for any 24 hours, whoever posts to it. The caps are per account, so connecting more accounts raises your total throughput; they are not a shared pool, and there is no limit across accounts.
 
-| Platform | Posts per day, per account |
+| Platform | Posts in any 24 hours, per account |
 | - | - |
 | Threads | 250 |
 | Instagram | 100 |
 | Facebook | 100 |
 | X | 50 |
 | Pinterest | 25 |
-| TikTok | 15 video + 15 photo |
+| TikTok | 15 |
+| YouTube | 10 |
 | Every other platform | 50 |
 
-TikTok video and photo posts count against separate allowances, so 15 of each per day.
+TikTok counts video and photo posts together, and TikTok's own limit of about 15 a day is shared with every other app the account posts through.
 
 On top of the daily cap, **every account is limited to 25 posts per hour** across all platforms, so a day's allowance cannot be published in a single burst.
 
