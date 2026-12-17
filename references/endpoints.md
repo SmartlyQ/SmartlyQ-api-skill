@@ -4,7 +4,7 @@ Generated from the published OpenAPI spec at https://docs.smartlyq.com/openapi.j
 
 Base URL: `https://api.smartlyq.com/v1`
 
-346 paths, 458 operations, 37 resource groups.
+347 paths, 459 operations, 37 resource groups.
 
 Use this to find the right endpoint quickly. For request and response
 shapes, fetch the spec or the reference page for that operation - do not
@@ -134,7 +134,7 @@ guess a body from the summary.
 | `POST` | `/social/validate/media` | Validate media URL |
 | `POST` | `/social/validate/post` | Validate post content |
 
-## ads (48)
+## ads (49)
 
 | Method | Path | Operation |
 | --- | --- | --- |
@@ -167,6 +167,7 @@ guess a body from the summary.
 | `GET` | `/ads/campaigns/{id}` | Get a campaign |
 | `PATCH` | `/ads/campaigns/{id}` | Update a campaign |
 | `DELETE` | `/ads/campaigns/{id}` | Delete a campaign |
+| `POST` | `/ads/campaigns/{id}/ad-sets` | Add an ad set to a campaign |
 | `POST` | `/ads/campaigns/{id}/archive` | Archive a campaign |
 | `POST` | `/ads/campaigns/{id}/duplicate` | Duplicate a campaign |
 | `POST` | `/ads/campaigns/{id}/pause` | Pause a campaign |
