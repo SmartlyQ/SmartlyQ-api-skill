@@ -66,6 +66,10 @@ On top of the daily cap, **every account is limited to 25 posts per hour** acros
 
 When an account is capped, publishing to it is refused before the platform is called, and the response tells you which limit was reached and when to retry. If you publish to several accounts at once, the accounts still under their caps go through; only the capped ones are held back.
 
+Scheduling checks the daily cap too: a post is refused with `422 SCHEDULE_LIMIT_REACHED` when one of its accounts would go over its daily cap in any 24 hours that include the scheduled time, counting the posts scheduled or sent before and after it, because a post would only fail when it is due. Moving a post with `PATCH /social/posts/{post_id}` is checked the same way. A day's posts spread over the day are never refused.
+
+A scheduled post that only the hourly limit stops is not failed: it goes back to `scheduled`, its `scheduled_time` moves to when the hour frees, and it is published then. No `post.failed` webhook is sent for it. If part of the post already went out, the held accounts are retried automatically once the hour frees.
+
 ## Ad changes
 
 Ad changes made through the API or MCP are paced per ad account, so a script or an assistant cannot get the account paused by the ad platform:

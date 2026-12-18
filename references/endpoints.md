@@ -4,13 +4,13 @@ Generated from the published OpenAPI spec at https://docs.smartlyq.com/openapi.j
 
 Base URL: `https://api.smartlyq.com/v1`
 
-347 paths, 459 operations, 37 resource groups.
+352 paths, 464 operations, 37 resource groups.
 
 Use this to find the right endpoint quickly. For request and response
 shapes, fetch the spec or the reference page for that operation - do not
 guess a body from the summary.
 
-## social (119)
+## social (120)
 
 | Method | Path | Operation |
 | --- | --- | --- |
@@ -124,6 +124,7 @@ guess a body from the summary.
 | `POST` | `/social/posts/{post_id}/retry` | Retry publishing a post |
 | `POST` | `/social/posts/{post_id}/unpublish` | Unpublish post |
 | `POST` | `/social/posts/{post_id}/update-metadata` | Update YouTube metadata |
+| `GET` | `/social/posts/{post_id}/youtube-metadata` | Get YouTube metadata |
 | `GET` | `/social/queues` | List queues |
 | `POST` | `/social/queues` | Create queue |
 | `GET` | `/social/queues/{queue_id}` | Get queue |
@@ -134,7 +135,7 @@ guess a body from the summary.
 | `POST` | `/social/validate/media` | Validate media URL |
 | `POST` | `/social/validate/post` | Validate post content |
 
-## ads (49)
+## ads (50)
 
 | Method | Path | Operation |
 | --- | --- | --- |
@@ -185,6 +186,7 @@ guess a body from the summary.
 | `GET` | `/ads/pages` | List the Facebook Pages of an ad account |
 | `GET` | `/ads/pages/{page_id}/posts` | List a Page's organic posts |
 | `GET` | `/ads/pixels` | List pixels / conversion destinations |
+| `GET` | `/ads/results` | Rank results over any dates or all time |
 | `POST` | `/ads/sync` | Trigger an account sync |
 | `GET` | `/ads/targeting-search` | Search Meta interest targeting |
 
@@ -255,6 +257,31 @@ guess a body from the summary.
 | `GET` | `/calendar/event-types` | List booking pages |
 | `GET` | `/calendar/slots` | List open slots |
 
+## seo (20)
+
+| Method | Path | Operation |
+| --- | --- | --- |
+| `POST` | `/seo/ai-audit` | AI Visibility Audit (async) |
+| `POST` | `/seo/audit` | On-page SEO audit |
+| `POST` | `/seo/backlink-anchors` | Backlink anchors |
+| `POST` | `/seo/backlink-prospects` | Backlink prospects (link gap) |
+| `POST` | `/seo/backlinks-summary` | Backlink profile summary |
+| `POST` | `/seo/brand-lookup` | AI Visibility: brand lookup |
+| `POST` | `/seo/competitors` | Organic competitors |
+| `POST` | `/seo/domain-overview` | Domain rank overview |
+| `POST` | `/seo/keyword-difficulty` | Keyword difficulty |
+| `POST` | `/seo/keyword-research` | Keyword research |
+| `POST` | `/seo/prompt-explorer` | AI Visibility: prompt explorer |
+| `POST` | `/seo/rank-history` | Historical rank overview |
+| `POST` | `/seo/ranked-keywords` | Ranked keywords (rank tracking) |
+| `POST` | `/seo/referring-domains` | Referring domains |
+| `POST` | `/seo/serp` | Live SERP lookup |
+| `POST` | `/seo/site-audit` | Deep site audit |
+| `POST` | `/seo/spam-score` | Backlink spam score |
+| `POST` | `/seo/youtube-serp` | YouTube search results |
+| `POST` | `/seo/youtube-subtitles` | YouTube video transcript |
+| `POST` | `/seo/youtube-video` | YouTube video details |
+
 ## analytics (19)
 
 | Method | Path | Operation |
@@ -324,28 +351,6 @@ guess a body from the summary.
 | `DELETE` | `/contacts/{id}/notes/{note_id}` | Delete a contact note |
 | `POST` | `/contacts/{id}/tags` | Add tags to a contact |
 | `DELETE` | `/contacts/{id}/tags` | Remove tags from a contact |
-
-## seo (17)
-
-| Method | Path | Operation |
-| --- | --- | --- |
-| `POST` | `/seo/ai-audit` | AI Visibility Audit (async) |
-| `POST` | `/seo/audit` | On-page SEO audit |
-| `POST` | `/seo/backlink-anchors` | Backlink anchors |
-| `POST` | `/seo/backlink-prospects` | Backlink prospects (link gap) |
-| `POST` | `/seo/backlinks-summary` | Backlink profile summary |
-| `POST` | `/seo/brand-lookup` | AI Visibility: brand lookup |
-| `POST` | `/seo/competitors` | Organic competitors |
-| `POST` | `/seo/domain-overview` | Domain rank overview |
-| `POST` | `/seo/keyword-difficulty` | Keyword difficulty |
-| `POST` | `/seo/keyword-research` | Keyword research |
-| `POST` | `/seo/prompt-explorer` | AI Visibility: prompt explorer |
-| `POST` | `/seo/rank-history` | Historical rank overview |
-| `POST` | `/seo/ranked-keywords` | Ranked keywords (rank tracking) |
-| `POST` | `/seo/referring-domains` | Referring domains |
-| `POST` | `/seo/serp` | Live SERP lookup |
-| `POST` | `/seo/site-audit` | Deep site audit |
-| `POST` | `/seo/spam-score` | Backlink spam score |
 
 ## websites (16)
 
