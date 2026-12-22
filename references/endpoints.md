@@ -4,7 +4,7 @@ Generated from the published OpenAPI spec at https://docs.smartlyq.com/openapi.j
 
 Base URL: `https://api.smartlyq.com/v1`
 
-352 paths, 464 operations, 37 resource groups.
+353 paths, 466 operations, 37 resource groups.
 
 Use this to find the right endpoint quickly. For request and response
 shapes, fetch the spec or the reference page for that operation - do not
@@ -135,7 +135,7 @@ guess a body from the summary.
 | `POST` | `/social/validate/media` | Validate media URL |
 | `POST` | `/social/validate/post` | Validate post content |
 
-## ads (50)
+## ads (52)
 
 | Method | Path | Operation |
 | --- | --- | --- |
@@ -186,6 +186,8 @@ guess a body from the summary.
 | `GET` | `/ads/pages` | List the Facebook Pages of an ad account |
 | `GET` | `/ads/pages/{page_id}/posts` | List a Page's organic posts |
 | `GET` | `/ads/pixels` | List pixels / conversion destinations |
+| `POST` | `/ads/pixels` | Create a Meta pixel |
+| `GET` | `/ads/pixels/{id}` | Get one pixel with its events |
 | `GET` | `/ads/results` | Rank results over any dates or all time |
 | `POST` | `/ads/sync` | Trigger an account sync |
 | `GET` | `/ads/targeting-search` | Search Meta interest targeting |

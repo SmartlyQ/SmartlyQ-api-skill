@@ -48,7 +48,7 @@ All errors follow a consistent JSON structure:
 | `422` | Unprocessable Entity - validation error, or a connected platform or provider refused the request (`error.message` carries its reason) |
 | `429` | Too Many Requests — rate limited |
 | `500` | Internal Server Error |
-| `503` | Service Unavailable - a connected platform or one of our services could not be reached, or did not answer in time. The JSON body carries the reason. Retry after a short delay. |
+| `503` | Service Unavailable - a connected platform or one of our services could not be reached, or did not answer in time. The JSON body carries the reason. Retry after a short delay, unless `error.retryable` is `false`: then the change may have been made, and `error.fix` says what to look at first. |
 
 ## Common error codes
 

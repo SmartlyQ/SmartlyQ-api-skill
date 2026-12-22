@@ -19,6 +19,8 @@ agent:
 
 Network timeouts, 5xx responses, and dropped connections leave you not knowing whether a `POST /v1/social/posts` landed. SmartlyQ has two independent layers so a retry is always safe.
 
+One exception: an error with `error.retryable: false`, such as a `503` from `POST /ads/lead-forms`. Meta may have made the form and forms cannot be deleted, so do what `error.fix` says before you send it again, also with the same key.
+
 ## Layer 1: idempotency keys
 
 Send an `X-Idempotency-Key` header (`X-Request-Id` is accepted as an alias) with a fresh value per **logical** post - generate a UUID v4 in your code. If the call fails ambiguously (timeout, 5xx, connection reset), retry it with the **same** key:
